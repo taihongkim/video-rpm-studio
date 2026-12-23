@@ -1,0 +1,8 @@
+const test=require('node:test');const assert=require('node:assert/strict');const M=require('../metrics');
+const base={title:'Video, "title"',platform:'TikTok',date:'2026-01-01',duration:60,views:1000,qualified:500,earnings:5,watch:30,completion:20};
+test('qualified RPM and retention',()=>{assert.equal(M.rpm(5,500),10);assert.equal(M.rpm(5,0),null);assert.equal(M.rpm(5,null),null);assert.equal(M.retention(base),50);});
+test('weighted aggregate excludes unknown qualified views and associated earnings',()=>{const s=M.summary([base,{...base,views:2000,qualified:1000,earnings:6},{...base,views:1000,qualified:null,earnings:10}]);assert.equal(s.qualified,1500);assert.equal(s.earnings,21);assert.equal(s.rpm,11/1500*1000);assert.equal(s.effective,5.25);assert.equal(s.qualifiedShare,50);});
+test('validation rejects impossible metrics',()=>{assert.throws(()=>M.validate({...base,qualified:2000}));assert.throws(()=>M.validate({...base,date:'2026-02-30'}));assert.throws(()=>M.validate({...base,completion:101}));assert.throws(()=>M.validate({...base,duration:0}));assert.equal(M.validate({...base,qualified:''}).qualified,null);});
+test('CSV round trip with embedded comma, quotes and newlines',()=>{const v={...base,title:'One, "two"\nthree',qualified:null,watch:null};assert.deepEqual(M.importCSV(M.exportCSV([v])),[v]);});
+test('CSV formula text escaped and invalid headers rejected',()=>{assert.match(M.exportCSV([{...base,title:'=1+1'}]),/"'=1\+1"/);assert.throws(()=>M.importCSV('title,platform\na,TikTok'));});
+test('ranking places unavailable RPM after known zero RPM',()=>{const missing={...base,qualified:null};const zero={...base,earnings:0};assert.deepEqual(M.sorted([missing,base,zero],'rpm'),[base,zero,missing]);});
