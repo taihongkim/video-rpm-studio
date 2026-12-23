@@ -1,5 +1,7 @@
 # Video RPM Studio
 
+[Try the live dashboard](https://taihongkim.github.io/video-rpm-studio/) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+
 A local-first, responsive dashboard for comparing TikTok and Facebook video performance. Track how much your content earns, how audiences watch it, and which videos are most efficient at generating revenue.
 
 ![Dashboard preview using fictional example data](docs/dashboard-preview.png)
@@ -9,9 +11,10 @@ A local-first, responsive dashboard for comparing TikTok and Facebook video perf
 - Add, edit and delete video records for either platform.
 - Calculate **qualified RPM** and **effective RPM** from your own analytics.
 - Compare platform revenue efficiency and rank your top videos.
+- Match identical video titles across TikTok and Facebook to see which earns a higher qualified RPM, using the same reporting period.
 - Track average watch-time retention and completion alongside earnings.
 - Filter by platform or title and sort by key metrics.
-- Import and export CSV backups. Load clearly marked fictional examples to explore the interface.
+- Download a blank CSV template, then import and export CSV backups. Load clearly marked fictional examples to explore the interface.
 - All records stay in your browser's local storage. No account, API key, tracking, or external libraries required.
 
 ## Run locally
@@ -54,3 +57,7 @@ npm test
 This project's static files can be served directly from the root of the repository. In a repository where Pages is available, choose **Settings → Pages → Deploy from a branch**, select `main` and `/ (root)`, and save. GitHub Pages may be public even if its source repository is private; review site visibility before enabling it. No deployment is needed to run locally.
 
 Do not commit private creator analytics or exported CSV files. Sample records in the app are fictional. No automatic platform integrations are included.
+
+## License
+
+[MIT License](LICENSE). Contributions are welcome.
