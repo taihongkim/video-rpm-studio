@@ -2,6 +2,8 @@
 
 A local-first, responsive dashboard for comparing TikTok and Facebook video performance. Track how much your content earns, how audiences watch it, and which videos are most efficient at generating revenue.
 
+![Dashboard preview using fictional example data](docs/dashboard-preview.png)
+
 ## Features
 
 - Add, edit and delete video records for either platform.
